@@ -1,0 +1,93 @@
+{
+  "name": "yibu-history-research-workbench",
+  "version": "1.0.0",
+  "description": "乙部史学研究工作台 —— 面向史学研究者的轻量化史料整理工具",
+  "main": "main.js",
+  "author": "乙部史学研究工作台",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "vendor": "node scripts/copy-vendor.js",
+    "smoke": "electron . --smoke",
+    "test": "node scripts/test-lib.js",
+    "test:ocr": "node scripts/test-ocr.js",
+    "check:lunar": "node scripts/check-lunar.js",
+    "gen:lunar": "node scripts/gen-lunar-table.mjs",
+    "dist": "node scripts/stamp-build.js && node scripts/copy-vendor.js && electron-builder --win nsis",
+    "dist:fast": "node scripts/stamp-build.js && node scripts/copy-vendor.js && electron-builder --win nsis --config.compression=store",
+    "dist:dir": "node scripts/stamp-build.js && node scripts/copy-vendor.js && electron-builder --win dir",
+    "release": "node scripts/release.js"
+  },
+  "dependencies": {
+    "chinese-conv": "^4.1.0",
+    "js-yaml": "^5.4.3",
+    "onnxruntime-node": "^1.23.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "date-chinese": "^2.2.0",
+    "electron": "^44.7.0",
+    "electron-builder": "^26.15.3",
+    "lunar-javascript": "^1.7.8",
+    "lxgw-wenkai-webfont": "^1.7.0",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "build": {
+    "appId": "com.yibu.histworkbench.app",
+    "productName": "YibuHistoryWorkbench",
+    "artifactName": "乙部史学研究工作台-${version}-setup.${ext}",
+    "copyright": "Copyright © 2026",
+    "electronDist": "node_modules/electron/dist",
+    "beforePack": "scripts/before-pack.js",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "src/**/*",
+      "!src/**/*.map",
+      "!node_modules/onnxruntime-node/bin/napi-v6/darwin/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/linux/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/DirectML.dll",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/dxcompiler.dll",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/dxil.dll"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "lib/data/ocr/**"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "乙部史学研究工作台",
+      "language": "2052",
+      "unicode": true,
+      "differentialPackage": false
+    }
+  }
+}

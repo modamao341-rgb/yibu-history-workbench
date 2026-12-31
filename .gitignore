@@ -1,0 +1,10 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 演示文稿与本地临时文件
+*.pptx
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
